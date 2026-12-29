@@ -112,37 +112,37 @@ Maintained independently by ZQM Computing. The documented fleet target is GeoNet
 
 MIT — see [LICENSE](LICENSE). Third-party software, schemas, and datasets retain their own terms.
 
-## Validation
+## Additional validation notes
 
 The configured workflow checks shell syntax, parses the harvester JSON fixture and XML examples, and runs fixture/HTTP-safety contract tests. It does not start GeoNetwork 4.4.12 or Elasticsearch, execute metadata create/read-back, validate CSW responses, run harvest jobs, or inspect live index mappings. Pattern 01 remains design-only, and its endpoint/UUID behavior and schema URL require live validation. The other patterns retain their separate API, scheduler, and mapping gates.
 
-## Coordinate reference systems and spatial semantics
+## Additional coordinate-semantics notes
 
 The synthetic ISO 19139 record uses a bounding box around the null-island area and explicitly describes a fictional dataset; it is not a real place or spatial observation. Confirm the record's declared CRS and axis order in the XML and target GeoNetwork configuration before using the pattern for real metadata. For each real record, preserve the source dataset's actual CRS, bounding-box convention, units, and vertical datum where relevant. Metadata coordinates describe the referenced resource; they do not reproject that resource.
 
-## Data provenance and licensing
+## Additional provenance and licensing notes
 
 Pattern 01's record is synthetic, with a fictional dataset identity and a title that explicitly says not to publish. It must never be mistaken for a real catalog entry. The other examples are design-stage and do not prove real metadata ingestion or harvesting. For real records, retain dataset owner/provider, source license, dates, lineage, quality statement, access constraints, and responsible contact. Repository code and fixtures are MIT-licensed; GeoNetwork, Elasticsearch, schemas, and described datasets retain their own terms.
 
-## Performance and operational limits
+## Additional performance limits
 
 No catalog-scale performance evidence is established. The repository does not benchmark metadata ingest, CSW query latency, harvest scheduling, Elasticsearch indexing, index consistency, or concurrent catalog users. The small synthetic record and fixture tests are not representative of production metadata volumes. Measure index growth, reindex behavior, harvest frequency, and query load on a disposable environment before operational deployment.
 
-## Security
+## Additional security notes
 
 Use a dedicated GeoNetwork account with only the editor/API permissions required by the specific pattern. The example intentionally uses placeholders; do not embed real admin credentials or default passwords in scripts, fixtures, URLs, or logs. Restrict management/API endpoints to trusted networks, apply TLS and service-level authorization, and review metadata for private locations, restricted datasets, and sensitive contacts before publication. Confirm whether an insert can replace an existing UUID before using any replace behavior; use a disposable catalog for validation.
 
-## Relationships
+## Additional repository relationships
 
 - **Search index relationship:** [Elasticsearch cookbook](https://github.com/ZQM-Computing/elasticsearch-cookbook) documents index mappings and queries; the GeoNetwork-to-Elasticsearch behavior in this repository is not yet validated.
 - **Catalog metadata concepts:** [STAC cookbook](https://github.com/ZQM-Computing/stac-cookbook) covers a distinct spatiotemporal catalog format; it is a conceptual comparison, not a runtime dependency.
 - **OGC publishing:** [GeoServer cookbook](https://github.com/ZQM-Computing/geoserver-cookbook) covers service publication; no automated data flow is established.
 - **Documentation relationship:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the series and is not a runtime dependency.
 
-## Maintenance
+## Additional maintenance notes
 
 Maintained independently by ZQM Computing. The documented fleet target is GeoNetwork 4.4.12 with Java 21 and an Elasticsearch pairing recorded on Node-3/Node-4 as of October 2026; verify those versions and topology before use. Python 3.14 is configured for the static workflow. Keep API paths, schema locations, UUID behavior, and index mappings marked unverified until live evidence is recorded.
 
-## License
+## Additional license notes
 
 MIT — see [LICENSE](LICENSE). Third-party software, schemas, and datasets retain their own terms.
