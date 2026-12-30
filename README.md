@@ -28,6 +28,10 @@ Data managers and catalog builders who publish discoverable metadata for geospat
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - GeoNetwork 4.4.12 (Jetty bundle)
