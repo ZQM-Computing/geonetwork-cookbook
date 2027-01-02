@@ -22,7 +22,7 @@ On Windows PowerShell use the same command.
 
 ## Elasticsearch pairing
 
-Follow the separate [Elasticsearch cookbook](../elasticsearch-cookbook) for its isolated single-node requirements. Do not start the pairing pattern until the exact GeoNetwork and Elasticsearch versions, API endpoints, index mappings, and security configuration have been validated together on a disposable environment.
+Follow the separate [Elasticsearch cookbook](https://github.com/ZQM-Computing/elasticsearch-cookbook) for its isolated single-node requirements. Do not start the pairing pattern until the exact GeoNetwork and Elasticsearch versions, API endpoints, index mappings, and security configuration have been validated together on a disposable environment.
 
 ## Validation and safety
 
